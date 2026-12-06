@@ -165,6 +165,8 @@ ShellCheck in CI from Sprint 3. Writing our own native display code is out of sc
   wrong. An "offline" frame is shown only if there has never been a good snapshot.
 - **Orientation.** Skins compose on `Display.canvas_size`; in landscape that is
   1448x1072 and the renderer rotates the result back to the native 1072x1448 framebuffer.
+  `display.landscape_rotation` (`ccw` or `cw`) picks the direction so the picture is
+  upright for either micro-USB cable side (aligned with `hardware/frame`'s `port_side`).
 
 ## Kindle side (design; the client script is Sprint 3)
 
@@ -192,6 +194,7 @@ Verified on the device on 2026-09-19 (`docs/DEVICE.md`). Awake with Wi-Fi on cos
 | Pillow vs. HTML/CSS + headless browser | Pillow | No browser dependency on a Raspberry Pi, deterministic, fast; revisit if a skin needs layout features Pillow cannot do |
 | Where the service runs | Raspberry Pi on the LAN; static-hosting variant documented | Keeps location private, no cloud account needed |
 | Portrait vs. landscape | Landscape default, both served on every refresh, a tap toggles on the device (decided 2026-09-18) | Reads as a wall panel; the framebuffer is portrait, so `render.py` rotates the landscape canvas |
+| Landscape cable side | `display.landscape_rotation: ccw` (default) or `cw` | Same landscape layout; only the final framebuffer turn changes, so either short edge can sit at the bottom with the cable in |
 | Default skin | `minimal` | Smallest surface to get right first |
 | Weather provider | Open-Meteo (done) | No API key for non-commercial use; sun times and civil twilight computed locally with `astral` |
 | Project name | Paperwhite Weather | Already used for the repository and Notion page |

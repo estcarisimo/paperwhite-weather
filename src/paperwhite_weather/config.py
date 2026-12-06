@@ -15,6 +15,10 @@ logger = logging.getLogger(__name__)
 TemperatureUnit = Literal["celsius", "fahrenheit"]
 WindUnit = Literal["kmh", "mph", "ms"]
 Orientation = Literal["portrait", "landscape"]
+#: Which way ``render.py`` turns the landscape canvas onto the portrait framebuffer.
+#: ``ccw`` (default) puts the micro-USB port on the left when the picture is upright,
+#: matching ``hardware/frame``'s default ``port_side=left``; ``cw`` is the other way.
+LandscapeRotation = Literal["ccw", "cw"]
 TimeFormat = Literal["12h", "24h"]
 
 #: Kindle Paperwhite 3 native framebuffer size in pixels (portrait), from the device spec.
@@ -78,12 +82,15 @@ class Display(BaseModel):
     ``width`` and ``height`` are the device's native (portrait) framebuffer size. A
     ``landscape`` orientation, the default, composes on a rotated canvas and rotates the
     result back to native size, so the image always matches the framebuffer.
+    ``landscape_rotation`` chooses the direction of that turn so the picture is upright
+    for either cable side.
     """
 
     model_config = ConfigDict(frozen=True, extra="forbid")
 
     skin: str = "minimal"
     orientation: Orientation = "landscape"
+    landscape_rotation: LandscapeRotation = "ccw"
     width: int = Field(default=PAPERWHITE_3_WIDTH, gt=0)
     height: int = Field(default=PAPERWHITE_3_HEIGHT, gt=0)
     time_format: TimeFormat = "24h"

@@ -133,6 +133,7 @@ units:
 display:
   skin: minimal            # see `paperwhite skins`
   orientation: landscape   # landscape | portrait
+  landscape_rotation: ccw  # ccw | cw (cable on left vs right when upright)
   width: 1072              # Kindle Paperwhite 3 native framebuffer
   height: 1448
   time_format: 12h         # 12h | 24h

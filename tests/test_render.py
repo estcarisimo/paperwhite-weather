@@ -7,7 +7,12 @@ from PIL import Image, ImageDraw
 
 from paperwhite_weather.config import Orientation, Settings
 from paperwhite_weather.models import WeatherSnapshot
-from paperwhite_weather.render import EINK_GRAY_LEVELS, quantize_grayscale, render_dashboard
+from paperwhite_weather.render import (
+    EINK_GRAY_LEVELS,
+    quantize_grayscale,
+    render_dashboard,
+    render_offline,
+)
 from paperwhite_weather.skins import available_skins, get_skin
 from paperwhite_weather.skins.base import fit_font, format_clock, format_temperature
 from tests.conftest import FIXED_NOW
@@ -82,6 +87,31 @@ def test_render_matches_native_size_in_both_orientations(
     image = render_dashboard(snapshot, settings, now=FIXED_NOW)
     assert image.mode == "L"
     assert image.size == settings.display.native_size == (1072, 1448)
+
+
+@pytest.mark.parametrize("rotation", ["ccw", "cw"])
+@pytest.mark.parametrize("path", ["dashboard", "offline"])
+def test_landscape_rotation_directions_are_opposites(
+    snapshot: WeatherSnapshot, settings: Settings, rotation: str, path: str
+) -> None:
+    """``cw`` is a 180° turn of ``ccw`` on the portrait framebuffer (same native size)."""
+    display = settings.display.model_copy(
+        update={"orientation": "landscape", "landscape_rotation": rotation}
+    )
+    conf = settings.model_copy(update={"display": display})
+    other = "cw" if rotation == "ccw" else "ccw"
+    flipped_conf = settings.model_copy(
+        update={"display": display.model_copy(update={"landscape_rotation": other})}
+    )
+    if path == "dashboard":
+        image = render_dashboard(snapshot, conf, now=FIXED_NOW)
+        flipped = render_dashboard(snapshot, flipped_conf, now=FIXED_NOW)
+    else:
+        image = render_offline(conf, None, "No weather data yet")
+        flipped = render_offline(flipped_conf, None, "No weather data yet")
+    assert image.size == (1072, 1448)
+    assert image.tobytes() != flipped.tobytes()
+    assert image.rotate(180).tobytes() == flipped.tobytes()
 
 
 def test_render_draws_ink_and_quantizes(snapshot: WeatherSnapshot, settings: Settings) -> None:

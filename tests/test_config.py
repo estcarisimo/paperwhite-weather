@@ -21,7 +21,13 @@ def test_defaults_are_paperwhite_3_landscape_24h() -> None:
     assert display.native_size == (1072, 1448)
     assert display.canvas_size == (1448, 1072)
     assert display.orientation == "landscape"
+    assert display.landscape_rotation == "ccw"
     assert display.time_format == "24h"
+
+
+def test_landscape_rotation_rejects_unknown_values() -> None:
+    with pytest.raises(ValidationError, match="landscape_rotation"):
+        Display(landscape_rotation="upside-down")  # type: ignore[arg-type]
 
 
 def test_portrait_canvas_is_native() -> None:

@@ -203,7 +203,10 @@ Battery with suspend is being measured from 2026-09-19 15:49 UTC at 77 %; the cl
 the level on every refresh (`refresh: fresh landscape (battery 77%)`). First reading: still
 77 % after one hour, 76 % after two (including a reboot).
 
-Still open: the rotation direction of the landscape frame as physically mounted.
+Landscape rotation as mounted: set `display.landscape_rotation` in `config.yaml` to
+`ccw` (default; micro-USB on the left when the picture is upright) or `cw` (the other
+cable side). Skins are unchanged; only the final turn onto the framebuffer flips.
+Still to confirm on the device which value matches the printed frame with the cable in.
 
 `kindle/install.sh` is still a **draft**; the client was installed over SSH.
 
