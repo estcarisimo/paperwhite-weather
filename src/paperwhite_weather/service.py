@@ -290,6 +290,7 @@ class DashboardService:
                 "skin": state.skin,
                 "skins": available_skins(),
                 "default_orientation": self.settings.display.orientation,
+                "landscape_rotation": self.settings.display.landscape_rotation,
                 "orientations": list(ORIENTATIONS),
                 "refresh_minutes": self.settings.display.refresh_minutes,
                 "fetched_at": _iso(state.fetched_at),

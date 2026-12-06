@@ -364,6 +364,7 @@ def test_http_health(server: str) -> None:
     assert document["hostname"] == socket.gethostname()
     assert document["orientations"] == ["landscape", "portrait"]
     assert document["default_orientation"] == "landscape"
+    assert document["landscape_rotation"] == "ccw"
 
 
 @pytest.mark.parametrize(

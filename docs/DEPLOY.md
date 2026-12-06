@@ -11,7 +11,7 @@ snapshot, and answers on port 8765:
 
 | Path | Response |
 | --- | --- |
-| `/health` | JSON: `service`, `version`, `status` (`ok` or `no-data`), provider, skin, default orientation, refresh interval, `fetched_at`, `last_attempt_at`, `last_error`, counters |
+| `/health` | JSON: `service`, `version`, `status` (`ok` or `no-data`), provider, skin, default orientation, `landscape_rotation`, refresh interval, `fetched_at`, `last_attempt_at`, `last_error`, counters |
 | `/dashboard.png` | Frame in the configured default orientation |
 | `/dashboard/landscape.png`, `/dashboard/portrait.png` | Frame in that orientation |
 | `/skins` | A page for a phone: the current frame and one button per skin (no scripts) |

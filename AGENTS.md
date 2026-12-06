@@ -176,8 +176,10 @@ uv run hardware/frame/frame.py render -o hardware/frame/img/frame-render.png   #
 ## Things that are easy to get wrong
 
 - The Kindle's framebuffer is portrait (1072x1448). Landscape is a rendering choice:
-  compose on 1448x1072, then `render.py` rotates 90° counterclockwise. If the device
-  shows it upside down, fix the rotation direction in `render.py`, not in the skins.
+  compose on 1448x1072, then `render.py` rotates onto the portrait framebuffer. The
+  direction is `display.landscape_rotation` (`ccw` default, or `cw`); if the device shows
+  the picture upside down for the cable side you used, flip that setting in config, not
+  the skins.
 - Display width/height are configuration, not constants, so other Kindles can be
   supported later; only the defaults are Paperwhite 3.
 - Inter and Oswald are bundled as static instances of the Google Fonts variable fonts

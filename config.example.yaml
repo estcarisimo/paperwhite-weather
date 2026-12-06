@@ -12,6 +12,9 @@ units:
 display:
   skin: minimal            # see `paperwhite skins`
   orientation: landscape   # landscape | portrait
+  # Which way landscape is turned onto the portrait framebuffer. ccw (default) puts the
+  # micro-USB port on the left when the picture is upright; cw is the other cable side.
+  landscape_rotation: ccw  # ccw | cw
   width: 1072              # Kindle Paperwhite 3 native framebuffer
   height: 1448
   time_format: 12h         # 12h | 24h

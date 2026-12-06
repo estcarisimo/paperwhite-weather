@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 
 from PIL import Image, ImageDraw
 
-from paperwhite_weather.config import Settings
+from paperwhite_weather.config import Display, Settings
 from paperwhite_weather.fonts import load_font
 from paperwhite_weather.models import WeatherSnapshot, require_aware
 from paperwhite_weather.skins import get_skin
@@ -17,6 +17,20 @@ logger = logging.getLogger(__name__)
 
 #: Gray levels the Kindle Paperwhite 3 panel can show.
 EINK_GRAY_LEVELS = 16
+
+
+def _to_native_framebuffer(image: Image.Image, display: Display) -> Image.Image:
+    """Rotate a landscape canvas onto the portrait framebuffer when needed.
+
+    Portrait canvases are already native size. Landscape canvases are turned 90°
+    counterclockwise (``landscape_rotation: ccw``, the default) or clockwise
+    (``cw``), matching which short edge of the Kindle sits at the bottom of the
+    picture when the cable is plugged in.
+    """
+    if display.orientation != "landscape":
+        return image
+    degrees = 90 if display.landscape_rotation == "ccw" else -90
+    return image.rotate(degrees, expand=True)
 
 
 def quantize_grayscale(image: Image.Image, levels: int = EINK_GRAY_LEVELS) -> Image.Image:
@@ -63,8 +77,9 @@ def render_dashboard(
     -------
     PIL.Image.Image
         An ``"L"`` image of ``settings.display.native_size`` pixels, quantized to the
-        panel's gray levels. In landscape orientation the composed canvas is rotated 90°
-        counterclockwise so it fits the portrait framebuffer.
+        panel's gray levels. In landscape orientation the composed canvas is rotated onto
+        the portrait framebuffer; the direction follows
+        ``settings.display.landscape_rotation``.
 
     Raises
     ------
@@ -84,9 +99,7 @@ def render_dashboard(
         )
     if image.mode != "L":
         image = image.convert("L")
-    if display.orientation == "landscape":
-        image = image.rotate(90, expand=True)
-    return quantize_grayscale(image)
+    return quantize_grayscale(_to_native_framebuffer(image, display))
 
 
 def render_offline(
@@ -136,6 +149,4 @@ def render_offline(
         fill=DARK_GRAY,
         anchor="mm",
     )
-    if display.orientation == "landscape":
-        image = image.rotate(90, expand=True)
-    return quantize_grayscale(image)
+    return quantize_grayscale(_to_native_framebuffer(image, display))

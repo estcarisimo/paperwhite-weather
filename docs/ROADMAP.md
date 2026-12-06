@@ -33,7 +33,10 @@ Goal: shell access to the Kindle and a static image on its screen.
       versions in `docs/DEVICE.md`; panel geometry verified (1072x1448, 8-bit gray).
 - [x] Fetch a live frame from the Pi on the device and display it with `eips -g`
       (2026-09-19, landscape).
-- [ ] Display the portrait frame too; confirm the landscape rotation direction as mounted.
+- [ ] Display the portrait frame too.
+- [x] Landscape rotation direction as mounted: `display.landscape_rotation` (`ccw`|`cw`)
+      so either cable side can be upright (config setting; confirm the printed-frame value
+      on the device).
 - [x] From the device: `wget http://smokingpi.lan:8765/health` returned the service
       identity, so DNS-name discovery works from the Kindle's resolver (2026-09-19).
 - [x] Touch: `/dev/input/event1` (`cyttsp4_mt`) fires on a tap with the stock GUI running.
@@ -78,7 +81,9 @@ Goal: the dashboard runs unattended on the wall.
 - [x] Tap to toggle orientation, persisted on the device (2026-09-19, synthetic taps).
 - [x] Keep our frame on screen: `stop framework`; `preventScreenSaver 1`; frontlight off
       and restored on stop (2026-09-19).
-- [ ] Portrait frame on the panel; confirm the landscape rotation direction as mounted.
+- [ ] Portrait frame on the panel.
+- [x] Landscape rotation as mounted: `display.landscape_rotation` (`ccw`|`cw`); confirm
+      which value matches the printed frame with the cable in.
 - [x] Measure Wi-Fi reconnect time (connected on resume), RTC wake from suspend (to the
       second), and idle battery drain over a night (1.3 %/h awake) (2026-09-19).
 - [ ] Battery drain with suspend, over a night (measuring from 2026-09-19 15:49 UTC).

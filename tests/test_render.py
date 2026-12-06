@@ -84,6 +84,28 @@ def test_render_matches_native_size_in_both_orientations(
     assert image.size == settings.display.native_size == (1072, 1448)
 
 
+@pytest.mark.parametrize("rotation", ["ccw", "cw"])
+def test_landscape_rotation_directions_are_opposites(
+    snapshot: WeatherSnapshot, settings: Settings, rotation: str
+) -> None:
+    """``cw`` is a 180° turn of ``ccw`` on the portrait framebuffer (same native size)."""
+    display = settings.display.model_copy(
+        update={"orientation": "landscape", "landscape_rotation": rotation}
+    )
+    image = render_dashboard(
+        snapshot, settings.model_copy(update={"display": display}), now=FIXED_NOW
+    )
+    assert image.size == (1072, 1448)
+
+    other = "cw" if rotation == "ccw" else "ccw"
+    flipped_display = display.model_copy(update={"landscape_rotation": other})
+    flipped = render_dashboard(
+        snapshot, settings.model_copy(update={"display": flipped_display}), now=FIXED_NOW
+    )
+    assert image.tobytes() != flipped.tobytes()
+    assert image.rotate(180).tobytes() == flipped.tobytes()
+
+
 def test_render_draws_ink_and_quantizes(snapshot: WeatherSnapshot, settings: Settings) -> None:
     image = render_dashboard(snapshot, settings, now=FIXED_NOW)
     levels = _gray_levels(image)
