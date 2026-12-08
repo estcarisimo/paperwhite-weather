@@ -6,6 +6,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning: [S
 ## [Unreleased]
 
 ### Added
+- `display.landscape_rotation` (`ccw` | `cw`, default `ccw`) chooses which way the
+  landscape canvas is turned onto the portrait framebuffer, so the picture stays upright
+  with the micro-USB cable on either short edge. Matches `hardware/frame`'s
+  `port_side=left` (`ccw`) / `port_side=right` (`cw`). `/health` reports the value.
 - `context7.json` at the repository root, so Context7 indexes the user docs in
   `docs/`, `kindle/`, and `hardware/frame/` and skips tests, source, and build output.
 - The documentation site serves `/llms.txt` (an index of the pages as Markdown) and

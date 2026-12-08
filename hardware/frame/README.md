@@ -58,10 +58,11 @@ change the defaults if they differ by more than a millimeter:
    fit-test print really cares.
 3. **`port_side`**: the frame has a 60 mm opening in one short wall for the cable and the
    power button. The dashboard is rotated so the top of the picture is on the Kindle's
-   portrait *left* edge (`render.py` turns the landscape canvas 90° counterclockwise),
+   portrait *left* edge when `display.landscape_rotation` is `ccw` (the software default),
    which puts the port edge on the **left** when the picture is upright; that is the
-   default. If your Kindle ends up the other way round, generate with
-   `-s port_side=right`, or simply mirror every part in the slicer.
+   frame default too. If your Kindle ends up the other way round, either generate with
+   `-s port_side=right` (or mirror every part in the slicer), or keep the frame and set
+   `landscape_rotation: cw` in `config.yaml`.
 
 The defaults with `bezel_top=15.0` give a window 2 mm larger than the display on every
 side, so an error of up to 2 mm in the bezel shows a sliver of the Kindle's bezel rather

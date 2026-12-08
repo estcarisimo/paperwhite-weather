@@ -77,9 +77,10 @@ class FrameSpec:
         side bezels are derived from the width.
     port_side
         ``"left"`` or ``"right"``: where the port edge sits once the frame is on the shelf.
-        With ``render.py`` rotating the landscape canvas 90 degrees counterclockwise, the
-        image's top lands on the Kindle's portrait left edge, so the port edge is on the
-        left when the picture is upright.
+        With ``render.py`` rotating the landscape canvas 90 degrees counterclockwise (the
+        default ``landscape_rotation: ccw``), the image's top lands on the Kindle's
+        portrait left edge, so the port edge is on the left when the picture is upright.
+        ``landscape_rotation: cw`` is the other cable side.
     clearance, depth_clearance
         Gap between the Kindle and the pocket on each side and behind it.
     rim
