@@ -57,7 +57,16 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning: [S
 - Every skin writes "as of" before the clock, small and gray: the panel is repainted
   every 15 minutes, so the clock is the time the frame was made, not the time now.
 
+### Removed
+- Python 3.10 support (end of life since October 2026). The minimum is now Python
+  3.11.5: Pillow 13.0.0 and filelock 4.2.1 and later need 3.11, and every soupsieve
+  release with the security fixes needs 3.11.5. CI no longer tests 3.10.
+
 ### Security
+- Pillow's floor is now 13.0, and the lock no longer has a fork for older Pythons:
+  Pillow 13.0.0, filelock 4.3.3 and soupsieve 4.1.4 everywhere. This clears the 90
+  open Dependabot alerts (45 Pillow, 42 filelock, 3 soupsieve) raised against the
+  Pillow 12.3.0, filelock 4.1.0 and soupsieve 2.10 / 3.0.4 that the old lock kept.
 - The lock now uses Pillow 13.0.0 on Python 3.11 and newer, and virtualenv 21.14.13,
   clearing advisories against Pillow 12.3.0 and virtualenv 21.7.14. Python 3.10 stays
   on Pillow 12.3.0 because Pillow 13 dropped 3.10. The golden frames still match.

@@ -31,8 +31,8 @@ uv build
 
 ## Project conventions
 
-- Python 3.10+ code: `X | None` unions, `list[str]` generics. Ruff's `UP` rules enforce
-  the 3.10 target.
+- Python 3.11+ code (3.11.5 or newer): `X | None` unions, `list[str]` generics. Ruff's
+  `UP` rules enforce the 3.11 target.
 - Line length 100, ruff formatter, imports sorted by ruff (`I`). The `ignore` list in
   `[tool.ruff.lint]` names the reason for each entry; do not add entries without one.
 - `pathlib.Path` for paths, `logging` (module-level `logger = logging.getLogger(__name__)`)

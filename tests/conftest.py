@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -15,7 +15,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 EXAMPLE_CONFIG = REPO_ROOT / "config.example.yaml"
 
 #: A fixed instant so renders and mock data are reproducible.
-FIXED_NOW = datetime(2026, 9, 18, 21, 45, tzinfo=timezone.utc)
+FIXED_NOW = datetime(2026, 9, 18, 21, 45, tzinfo=UTC)
 
 
 @pytest.fixture

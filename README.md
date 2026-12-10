@@ -6,7 +6,7 @@ Python service renders the dashboard as a PNG; the jailbroken Kindle only downlo
 displays it.
 
 [![CI](https://github.com/estcarisimo/paperwhite-weather/actions/workflows/ci.yml/badge.svg)](https://github.com/estcarisimo/paperwhite-weather/actions/workflows/ci.yml)
-[![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)](pyproject.toml)
+[![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Docs](https://github.com/estcarisimo/paperwhite-weather/actions/workflows/docs.yml/badge.svg)](https://estcarisimo.github.io/paperwhite-weather/)
 
@@ -46,7 +46,7 @@ cp config.example.yaml config.yaml     # edit coordinates, time zone, units, ski
 uv run paperwhite render --config config.yaml --output dashboard.png
 ```
 
-Requirements: Python 3.10 or newer and [uv](https://github.com/astral-sh/uv). The
+Requirements: Python 3.11.5 or newer and [uv](https://github.com/astral-sh/uv). The
 project is not published to PyPI or any other package index; install from GitHub as above.
 
 ## 🖼️ Put it on the wall

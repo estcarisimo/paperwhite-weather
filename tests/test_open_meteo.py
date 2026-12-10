@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 import threading
 from collections.abc import Callable, Iterator
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from itertools import pairwise
 from pathlib import Path
@@ -25,7 +25,7 @@ from paperwhite_weather.providers.open_meteo import (
 
 FIXTURE = Path(__file__).parent / "fixtures" / "open_meteo_chicago_2026-09-20.json"
 CHICAGO = Location(latitude=41.8781, longitude=-87.6298, timezone="America/Chicago")
-FETCHED = datetime(2026, 9, 20, 14, 1, tzinfo=timezone.utc)
+FETCHED = datetime(2026, 9, 20, 14, 1, tzinfo=UTC)
 
 
 @pytest.fixture
@@ -240,10 +240,10 @@ def stub() -> Iterator[str]:
 
 def test_fetch_over_http(stub: str) -> None:
     _Stub.responses.append((200, FIXTURE.read_bytes()))
-    before = datetime.now(tz=timezone.utc)
+    before = datetime.now(tz=UTC)
     snapshot = OpenMeteoProvider(url=stub).fetch(CHICAGO, Units(temperature="fahrenheit"))
     assert snapshot.source == "open-meteo"
-    assert before <= snapshot.fetched_at <= datetime.now(tz=timezone.utc)
+    assert before <= snapshot.fetched_at <= datetime.now(tz=UTC)
     assert snapshot.units.temperature == "fahrenheit"
     sent = _Stub.requests[0]
     assert sent["temperature_unit"] == ["fahrenheit"]

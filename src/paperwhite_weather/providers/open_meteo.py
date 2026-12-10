@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import logging
 from collections.abc import Mapping
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from typing import Any, ClassVar
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urlsplit
@@ -136,7 +136,7 @@ class OpenMeteoProvider:
     def fetch(self, location: Location, units: Units) -> WeatherSnapshot:
         """Request the forecast and normalize it. Raises :class:`OpenMeteoError` on failure."""
         payload = self._request(build_query(location, units))
-        return parse_forecast(payload, location, units, fetched_at=datetime.now(tz=timezone.utc))
+        return parse_forecast(payload, location, units, fetched_at=datetime.now(tz=UTC))
 
     def _request(self, query: Mapping[str, str]) -> dict[str, Any]:
         request = Request(

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from PIL import Image, ImageDraw
 
@@ -87,7 +87,7 @@ def render_dashboard(
         If ``now`` is naive or the skin returns an image of the wrong size.
     """
     display = settings.display
-    moment = require_aware(now) if now is not None else datetime.now(tz=timezone.utc)
+    moment = require_aware(now) if now is not None else datetime.now(tz=UTC)
     local_now = moment.astimezone(snapshot.location.tzinfo)
 
     skin = get_skin(display.skin)

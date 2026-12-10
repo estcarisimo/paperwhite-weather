@@ -17,18 +17,19 @@ classifiers = [
     "Intended Audience :: End Users/Desktop",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Topic :: Home Automation",
     "Typing :: Typed",
 ]
-requires-python = ">=3.10"
+# 3.11.5, not 3.11: every patched soupsieve (docs group) needs 3.11.5, and a lower floor
+# keeps a vulnerable soupsieve 2.10 in uv.lock for 3.11.0-3.11.4.
+requires-python = ">=3.11.5"
 # Floors are the oldest releases known to work; uv.lock pins what CI actually runs.
 dependencies = [
     "astral>=3.2",
-    "pillow>=10.0",
+    "pillow>=13.0",
     "pydantic>=2.5",
     "pyyaml>=6.0",
     "typer>=0.12",
@@ -60,7 +61,7 @@ paperwhite = "paperwhite_weather.cli:app"
 
 [tool.ruff]
 line-length = 100
-target-version = "py310"
+target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "PTH"]
@@ -72,7 +73,7 @@ ignore = [
 known-first-party = ["paperwhite_weather"]
 
 [tool.mypy]
-python_version = "3.10"
+python_version = "3.11"
 warn_return_any = true
 warn_unused_configs = true
 disallow_untyped_defs = true

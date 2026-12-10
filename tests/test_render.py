@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from PIL import Image, ImageDraw
@@ -178,7 +178,7 @@ def test_format_temperature(value: float, expected: str) -> None:
     [(0, 5, "12:05 AM", "00:05"), (12, 0, "12:00 PM", "12:00"), (21, 45, "9:45 PM", "21:45")],
 )
 def test_format_clock(hour: int, minute: int, twelve: str, twenty_four: str) -> None:
-    moment = datetime(2026, 9, 18, hour, minute, tzinfo=timezone.utc)
+    moment = datetime(2026, 9, 18, hour, minute, tzinfo=UTC)
     assert format_clock(moment, "12h") == twelve
     assert format_clock(moment, "24h") == twenty_four
 
