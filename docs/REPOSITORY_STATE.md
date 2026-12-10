@@ -12,7 +12,7 @@ All checks below were run by the repository owner (admin) on **2026-09-18**.
 | --- | --- | --- |
 | Ruleset `protect-main` (id 23682025) | active on the default branch | `gh api repos/estcarisimo/paperwhite-weather/rulesets` |
 | Rules | deletion blocked, force-push blocked, PR required, review threads must be resolved, squash merge only | `gh api repos/estcarisimo/paperwhite-weather/rules/branches/main` |
-| Required status checks (strict, branch up to date) | `lint`, `test (ubuntu-latest, 3.10)`, `test (ubuntu-latest, 3.11)`, `test (ubuntu-latest, 3.12)`, `test (ubuntu-latest, 3.13)`, `test (macos-latest, 3.12)`, `build` | same ruleset |
+| Required status checks (strict, branch up to date) | `lint`, `test (ubuntu-latest, 3.11)`, `test (ubuntu-latest, 3.12)`, `test (ubuntu-latest, 3.13)`, `test (macos-latest, 3.12)`, `build` (as of 2026-12-10; see below) | same ruleset |
 | Bypass | Repository admin only (policy: emergencies, noted in the PR) | same ruleset |
 | Merge methods | squash only | `gh api repos/estcarisimo/paperwhite-weather --jq '.allow_squash_merge, .allow_merge_commit, .allow_rebase_merge'` |
 | Delete branch on merge | enabled | `gh api repos/estcarisimo/paperwhite-weather --jq .delete_branch_on_merge` |
@@ -74,6 +74,20 @@ report, on purpose. No email address appears in the repository; contact paths ar
 | `SECURITY.md` report link | resolves | `curl -o /dev/null -w '%{http_code} %{redirect_url}' .../security/advisories/new` → `302` to `github.com/login?return_to=…/security/advisories/new` (the form needs a GitHub login); `.../security/advisories` and `.../security` → 200 |
 | Secret scanning, push protection, Dependabot security updates | enabled | `gh api repos/estcarisimo/paperwhite-weather --jq .security_and_analysis` |
 | Open alerts (Dependabot / code scanning / secret scanning) | 0 / 0 / 0 | `gh api ".../{dependabot,code-scanning,secret-scanning}/alerts?state=open"` |
+
+## Re-verified on 2026-12-10 (Python 3.10 dropped)
+
+PR #55 raised `requires-python` to `>=3.11.5` and removed Python 3.10 from the CI test
+matrix, so the check `test (ubuntu-latest, 3.10)` no longer reports. The maintainer removed
+it from the ruleset's required status checks before that PR was merged; nothing else in
+the ruleset changed.
+
+| Item | State | Evidence |
+| --- | --- | --- |
+| Ruleset `protect-main` (id 23682025) | active, `updated_at` 2026-12-10T15:25:02Z | `gh api repos/estcarisimo/paperwhite-weather/rulesets/23682025 --jq '.enforcement, .updated_at'` |
+| Required status checks (strict) | `lint`, `test (ubuntu-latest, 3.11)`, `test (ubuntu-latest, 3.12)`, `test (ubuntu-latest, 3.13)`, `test (macos-latest, 3.12)`, `build` | `gh api repos/estcarisimo/paperwhite-weather/rulesets/23682025 --jq '.rules[] \| select(.type=="required_status_checks") \| .parameters.required_status_checks[].context'` |
+| Other rules and bypass | unchanged: deletion blocked, force-push blocked, PR required, review threads must be resolved, squash merge only; bypass for the repository admin role only | `gh api repos/estcarisimo/paperwhite-weather/rulesets/23682025 --jq '.rules[].type, .bypass_actors'` |
+| Open Dependabot alerts | 0 after PR #55 (90 before it, all in `uv.lock`: `pillow`, `filelock`, `soupsieve`) | `gh api "repos/estcarisimo/paperwhite-weather/dependabot/alerts?state=open&per_page=100" --paginate --jq length` |
 
 ## Blocked or pending
 
