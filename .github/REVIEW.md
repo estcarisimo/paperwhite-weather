@@ -44,7 +44,7 @@ evidence-based findings with file:line, and no praise.
   hunk in your worktree if unsure.
 - Contract with the rest of the codebase: callers of changed functions, docstrings and
   docs that describe the old behavior, README/CHANGELOG consistency.
-- Conventions from `AGENTS.md`: py310 syntax, `pathlib`, `logging` not `print` outside
+- Conventions from `AGENTS.md`: py311 syntax, `pathlib`, `logging` not `print` outside
   `cli.py`, NumPy docstrings on public API, type hints, American English, a CHANGELOG
   bullet under `[Unreleased]` for user-visible changes, no real location or rendered
   output committed.

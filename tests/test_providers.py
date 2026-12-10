@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 
@@ -34,7 +34,7 @@ def test_mock_is_deterministic_for_a_fixed_now() -> None:
 
 def test_mock_uses_local_date_for_today() -> None:
     # 03:30 UTC on the 19th is still the 18th in Chicago.
-    now = datetime(2026, 9, 19, 3, 30, tzinfo=timezone.utc)
+    now = datetime(2026, 9, 19, 3, 30, tzinfo=UTC)
     snapshot = MockProvider(now=now).fetch(LOCATION, Units())
     assert snapshot.today.date.isoformat() == "2026-09-18"
     assert len(snapshot.daily) == 5

@@ -92,7 +92,7 @@ config.example.yaml Example configuration; real config.yaml is git-ignored
 ## Commands
 
 ```bash
-uv sync                                     # environment (Python 3.10–3.13 supported)
+uv sync                                     # environment (Python 3.11.5–3.13 supported)
 uv run pre-commit install                   # once per clone
 uv run ruff check src/ tests/
 uv run ruff format src/ tests/              # CI checks with --check
@@ -110,7 +110,8 @@ uv run hardware/frame/frame.py render -o hardware/frame/img/frame-render.png   #
 
 ## Conventions
 
-- Python 3.10+: `X | None`, `list[str]`, no `typing.Optional/List`. Ruff target `py310`.
+- Python 3.11+ (3.11.5 or newer): `X | None`, `list[str]`, no `typing.Optional/List`.
+  Ruff target `py311`.
 - Line length 100. Ruff is the only linter/formatter (no black/isort/flake8).
 - `pathlib.Path` for paths; `logging` with a module-level logger, never `print`, outside
   `cli.py` (`typer.echo` there).

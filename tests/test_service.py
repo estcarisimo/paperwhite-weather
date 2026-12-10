@@ -5,7 +5,7 @@ import socket
 import threading
 import time
 from collections.abc import Iterator
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from io import BytesIO
 from pathlib import Path
 from typing import ClassVar
@@ -518,4 +518,4 @@ def test_serve_forever_shuts_down_on_keyboard_interrupt(
 
 def test_utc_clock_default(settings: Settings) -> None:
     service = DashboardService(settings, MockProvider())
-    assert service.clock().tzinfo is timezone.utc
+    assert service.clock().tzinfo is UTC

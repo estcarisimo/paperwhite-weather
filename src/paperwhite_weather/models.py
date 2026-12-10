@@ -7,7 +7,7 @@ is UTC so staleness is unambiguous.
 
 from __future__ import annotations
 
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta
 from enum import Enum
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
@@ -15,7 +15,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from paperwhite_weather.config import Location, Units
 
 
-class Condition(str, Enum):
+class Condition(str, Enum):  # noqa: UP042 (StrEnum changes str(); not part of the 3.11 move)
     """Coarse sky condition, the common denominator across weather providers."""
 
     CLEAR = "clear"
@@ -143,7 +143,7 @@ class WeatherSnapshot(BaseModel):
         require_aware(value)
         if value.utcoffset() != timedelta(0):
             raise ValueError("fetched_at must be in UTC")
-        return value.astimezone(timezone.utc)
+        return value.astimezone(UTC)
 
     @model_validator(mode="after")
     def _daily_sorted(self) -> WeatherSnapshot:

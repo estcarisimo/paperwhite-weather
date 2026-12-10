@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import math
-from datetime import datetime, time, timedelta, timezone
+from datetime import UTC, datetime, time, timedelta
 from typing import ClassVar
 
 from paperwhite_weather.config import Location, Units
@@ -66,7 +66,7 @@ class MockProvider:
 
     def fetch(self, location: Location, units: Units) -> WeatherSnapshot:
         """Build the fixture snapshot for ``location`` in ``units``."""
-        now = self._now or datetime.now(tz=timezone.utc)
+        now = self._now or datetime.now(tz=UTC)
         local_now = now.astimezone(location.tzinfo)
         today = local_now.date()
 
@@ -95,7 +95,7 @@ class MockProvider:
         ]
 
         return WeatherSnapshot(
-            fetched_at=now.astimezone(timezone.utc),
+            fetched_at=now.astimezone(UTC),
             source=self.name,
             location=location,
             units=units,

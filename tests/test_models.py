@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 import pytest
@@ -17,7 +17,6 @@ from paperwhite_weather.models import (
     require_aware,
 )
 
-UTC = timezone.utc
 CHICAGO = ZoneInfo("America/Chicago")
 
 
