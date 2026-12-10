@@ -17,7 +17,6 @@ from paperwhite_weather.models import (
     require_aware,
 )
 
-UTC = UTC
 CHICAGO = ZoneInfo("America/Chicago")
 
 
