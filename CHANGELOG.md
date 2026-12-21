@@ -62,6 +62,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning: [S
   3.11.5: Pillow 13.0.0 and filelock 4.2.1 and later need 3.11, and every soupsieve
   release with the security fixes needs 3.11.5. CI no longer tests 3.10.
 
+### Fixed
+- `kindle/install.sh` copies the KUAL extension with `cp -R` instead of `cp -r`,
+  so ShellCheck 0.12.0 (SC2336) no longer fails the lint job.
+
 ### Security
 - Pillow's floor is now 13.0, and the lock no longer has a fork for older Pythons:
   Pillow 13.0.0, filelock 4.3.3 and soupsieve 4.1.4 everywhere. This clears the 90

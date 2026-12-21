@@ -16,7 +16,7 @@ else
     echo "kept existing $mount/paperwhite/config"
 fi
 rm -rf "$mount/extensions/paperwhite"
-cp -r "$here/extensions/paperwhite" "$mount/extensions/paperwhite"
+cp -R "$here/extensions/paperwhite" "$mount/extensions/paperwhite"
 chmod +x "$mount/paperwhite/paperwhite.sh" "$mount/extensions/paperwhite/bin/"*.sh 2>/dev/null || true
 sync
 echo "installed; eject the Kindle, open KUAL, Paperwhite Weather, Start dashboard"
